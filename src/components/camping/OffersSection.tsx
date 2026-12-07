@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   Tent, 
   TreePine, 
@@ -18,7 +18,7 @@ import {
   Sparkles,
   ChevronLeft,
   ChevronRight,
-  ChevronDown,
+  Check,
   MapPin,
   MessageCircle,
   Calendar,
@@ -183,10 +183,7 @@ const carouselImages = [
 
 export const OffersSection = () => {
   const { t } = useLanguage();
-  const [activeTab, setActiveTab] = useState<TabCategory>('comfort');
-  const [expandedCard, setExpandedCard] = useState<string | null>(null);
   const [currentImage, setCurrentImage] = useState(0);
-  const tabsRef = useRef<HTMLDivElement>(null);
 
   const tabs: { key: TabCategory; label: string }[] = [
     { key: 'comfort', label: t.offersNew?.tabs?.comfort || 'Comfort' },
@@ -224,9 +221,6 @@ export const OffersSection = () => {
     return t.offersNew?.details?.[key] || key;
   };
 
-  const toggleCard = (key: string) => {
-    setExpandedCard(expandedCard === key ? null : key);
-  };
 
   return (
     <section id="offers" className="py-16 md:py-24 bg-card">
@@ -243,8 +237,8 @@ export const OffersSection = () => {
 
         {/* Main 2-column layout */}
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 mb-12">
-          {/* Left: Image Carousel with Chips */}
-          <div className="relative">
+          {/* Left: Image Carousel */}
+          <div className="relative lg:sticky lg:top-24 self-start">
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-muted">
               {carouselImages.map((img, idx) => (
                 <img
@@ -293,91 +287,55 @@ export const OffersSection = () => {
             </div>
           </div>
 
-          {/* Right: Tabs + Cards */}
-          <div className="flex flex-col justify-center overflow-hidden">
-            {/* Tabs - Horizontal scroll on mobile */}
-            <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0">
-              <div 
-                ref={tabsRef}
-                className="flex gap-2 mb-6 pb-2 w-max md:w-auto"
-              >
-                {tabs.map((tab) => (
-                  <button
-                    key={tab.key}
-                    onClick={() => {
-                      setActiveTab(tab.key);
-                      setExpandedCard(null);
-                    }}
-                    className={cn(
-                      "flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap",
-                      activeTab === tab.key
-                        ? "bg-primary text-primary-foreground shadow-sm"
-                        : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                    )}
-                  >
+          {/* Right: camp board, all groups visible */}
+          <div className="flex flex-col justify-center">
+            <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground mb-6">
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="w-4 h-4 text-primary" />
+                {t.offersNew?.badges?.included || 'Included'}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="rounded-sm border border-border bg-secondary px-1.5 py-0.5 text-xs font-medium text-foreground">
+                  {t.offersNew?.badges?.request || 'On request'}
+                </span>
+              </span>
+            </p>
+
+            <div className="space-y-8">
+              {tabs.map((tab) => (
+                <div key={tab.key}>
+                  <h3 className="font-display text-xl font-semibold text-foreground pb-2 mb-1 border-b-2 border-primary/30">
                     {tab.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Amenity Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {amenitiesByCategory[activeTab].map((amenity) => {
-                const isExpanded = expandedCard === amenity.titleKey;
-                const Icon = amenity.icon;
-                
-                return (
-                  <div
-                    key={amenity.titleKey}
-                    className={cn(
-                      "group rounded-xl border bg-card p-4 transition-all duration-300 cursor-pointer",
-                      isExpanded 
-                        ? "border-primary/30 shadow-md" 
-                        : "border-border hover:shadow-md hover:border-primary/20 hover:-translate-y-0.5"
-                    )}
-                    onClick={() => toggleCard(amenity.titleKey)}
-                  >
-                    {/* Card Header */}
-                    <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-primary flex-shrink-0 group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="font-semibold text-foreground text-sm leading-tight truncate mb-1">
-                          {getTitle(amenity.titleKey)}
-                        </h3>
-                        <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
-                          {getBenefit(amenity.titleKey)}
-                        </p>
-                      </div>
-                      <ChevronDown 
-                        className={cn(
-                          "w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform duration-300",
-                          isExpanded && "rotate-180"
-                        )} 
-                      />
-                    </div>
-
-                    {/* Expandable Details */}
-                    <div className={cn(
-                      "grid transition-all duration-300 ease-in-out",
-                      isExpanded ? "grid-rows-[1fr] mt-3 pt-3 border-t border-border/50" : "grid-rows-[0fr]"
-                    )}>
-                      <div className="overflow-hidden">
-                        <ul className="space-y-1.5">
-                          {amenity.details.map((detailKey, idx) => (
-                            <li key={idx} className="flex items-center gap-2 text-xs text-muted-foreground">
-                              <span className="w-1 h-1 rounded-full bg-primary flex-shrink-0" />
-                              {getDetail(detailKey)}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+                  </h3>
+                  <ul className="divide-y divide-border/60">
+                    {amenitiesByCategory[tab.key].map((amenity) => {
+                      const Icon = amenity.icon;
+                      const details = amenity.details.map(getDetail).join(' · ');
+                      return (
+                        <li key={amenity.titleKey} className="flex items-start gap-3 py-3">
+                          <Icon className="w-5 h-5 mt-0.5 text-primary flex-shrink-0" />
+                          <div className="flex-1 min-w-0">
+                            <p className="font-semibold text-foreground leading-snug">
+                              {getTitle(amenity.titleKey)}
+                            </p>
+                            <p className="text-sm text-muted-foreground leading-snug">
+                              {getBenefit(amenity.titleKey)}
+                            </p>
+                            <p className="text-xs text-muted-foreground/80 mt-0.5">{details}</p>
+                          </div>
+                          {amenity.badge === 'request' ? (
+                            <span className="mt-0.5 flex-shrink-0 rounded-sm border border-border bg-secondary px-1.5 py-0.5 text-xs font-medium text-foreground">
+                              {t.offersNew?.badges?.request || 'On request'}
+                            </span>
+                          ) : (
+                            <Check className="w-4 h-4 mt-1 flex-shrink-0 text-primary" aria-label={t.offersNew?.badges?.included || 'Included'} />
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </div>
