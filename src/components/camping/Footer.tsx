@@ -1,4 +1,5 @@
-import { MapPin, Phone, Mail, Navigation, Instagram, Facebook, Tent } from 'lucide-react';
+import { MapPin, Phone, Mail, Navigation, Instagram, Facebook } from 'lucide-react';
+import logoBadge from '@/assets/logo-badge.png';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
@@ -14,9 +15,7 @@ export const Footer = () => {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
-                <Tent className="w-6 h-6 text-primary-foreground" />
-              </div>
+              <img src={logoBadge} alt="Camp Turjanica logo" className="h-12 w-12 object-contain" />
               <span className="font-semibold text-lg">{t.camp.name}</span>
             </div>
             <p className="text-background/70 text-sm italic mb-4">

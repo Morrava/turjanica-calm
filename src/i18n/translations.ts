@@ -52,7 +52,7 @@ export const translations = {
     about: {
       title: 'Over de camping',
       text1: 'Camp Turjanica ligt op slechts 2 km van de hoofdweg R-476 (Banja Luka, Doboj, Sarajevo). De camping is gemakkelijk bereikbaar via een volledig geasfalteerde toegangsweg. Gebruik Google Maps om direct naar ons toe te navigeren.',
-      text2: 'Op 38 km van Banja Luka vindt u 10 hectare prachtige natuur, omringd door twee kleine rivieren. De rijke planten- en dierenwereld zorgt voor een zeer aangenaam verblijf.',
+      text2: 'Op 38 km van Banja Luka vindt u 10 hectare prachtige natuur, omringd door twee kleine rivieren. De rijke planten- en dierenwereld zorgt voor een zeer aangenaam verblijf. Ideaal voor motorrijders.',
     },
     // What we offer
     offers: {
@@ -347,7 +347,7 @@ export const translations = {
     about: {
       title: 'About the camp',
       text1: 'Camp Turjanica is located just 2 km from the main road R-476 (Banja Luka, Doboj, Sarajevo). The camp is easily accessible via a fully paved access road. Use Google Maps to navigate directly to us.',
-      text2: 'At 38 km from Banja Luka, you will find 10 hectares of beautiful nature, surrounded by two small rivers. The rich plant and animal life ensures a very pleasant stay.',
+      text2: 'At 38 km from Banja Luka, you will find 10 hectares of beautiful nature, surrounded by two small rivers. The rich plant and animal life ensures a very pleasant stay. Ideal for bikers.',
     },
     offers: {
       title: 'What we offer',
@@ -631,7 +631,7 @@ export const translations = {
     about: {
       title: 'Über den Campingplatz',
       text1: 'Camp Turjanica liegt nur 2 km von der Hauptstraße R-476 (Banja Luka, Doboj, Sarajevo) entfernt. Der Campingplatz ist über eine vollständig asphaltierte Zufahrtsstraße leicht erreichbar. Nutzen Sie Google Maps, um direkt zu uns zu navigieren.',
-      text2: '38 km von Banja Luka entfernt finden Sie 10 Hektar wunderschöne Natur, umgeben von zwei kleinen Flüssen. Die reiche Pflanzen- und Tierwelt sorgt für einen sehr angenehmen Aufenthalt.',
+      text2: '38 km von Banja Luka entfernt finden Sie 10 Hektar wunderschöne Natur, umgeben von zwei kleinen Flüssen. Die reiche Pflanzen- und Tierwelt sorgt für einen sehr angenehmen Aufenthalt. Ideal für Motorradfahrer.',
     },
     offers: {
       title: 'Was wir bieten',
@@ -915,7 +915,7 @@ export const translations = {
     about: {
       title: 'O kampu',
       text1: 'Kamp Turjanica se nalazi na samo 2 km od glavnog puta R-476 (Banja Luka, Doboj, Sarajevo). Kamp je lako dostupan putem potpuno asfaltiranog pristupnog puta. Koristite Google Maps za navigaciju direktno do nas.',
-      text2: 'Na 38 km od Banja Luke pronaći ćete 10 hektara prelijepe prirode, okružene s dvije male rijeke. Bogat biljni i životinjski svijet osigurava vrlo ugodan boravak.',
+      text2: 'Na 38 km od Banja Luke pronaći ćete 10 hektara prelijepe prirode, okružene s dvije male rijeke. Bogat biljni i životinjski svijet osigurava vrlo ugodan boravak. Idealno za bajkere.',
     },
     offers: {
       title: 'Šta nudimo',
@@ -1199,7 +1199,7 @@ export const translations = {
     about: {
       title: 'À propos du camping',
       text1: 'Camp Turjanica est situé à seulement 2 km de la route principale R-476 (Banja Luka, Doboj, Sarajevo). Le camping est facilement accessible par une route d\'accès entièrement goudronnée. Utilisez Google Maps pour naviguer directement vers nous.',
-      text2: 'À 38 km de Banja Luka, vous trouverez 10 hectares de belle nature, entourés de deux petites rivières. La riche faune et flore assurent un séjour très agréable.',
+      text2: 'À 38 km de Banja Luka, vous trouverez 10 hectares de belle nature, entourés de deux petites rivières. La riche faune et flore assurent un séjour très agréable. Idéal pour les motards.',
     },
     offers: {
       title: 'Ce que nous offrons',
@@ -1483,7 +1483,7 @@ export const translations = {
     about: {
       title: 'O kempe',
       text1: 'Kemp Turjanica sa nachádza len 2 km od hlavnej cesty R-476 (Banja Luka, Doboj, Sarajevo). Kemp je ľahko dostupný po úplne asfaltovanej prístupovej ceste. Použite Google Maps na navigáciu priamo k nám.',
-      text2: '38 km od Banja Luky nájdete 10 hektárov krásnej prírody, obklopenej dvoma malými riekami. Bohatá fauna a flóra zaručuje veľmi príjemný pobyt.',
+      text2: '38 km od Banja Luky nájdete 10 hektárov krásnej prírody, obklopenej dvoma malými riekami. Bohatá fauna a flóra zaručuje veľmi príjemný pobyt. Ideálne pre motorkárov.',
     },
     offers: {
       title: 'Čo ponúkame',
@@ -1767,7 +1767,7 @@ export const translations = {
     about: {
       title: 'O kempu',
       text1: 'Kemp Turjanica se nachází pouhé 2 km od hlavní silnice R-476 (Banja Luka, Doboj, Sarajevo). Kemp je snadno dostupný po zcela asfaltované příjezdové cestě. Použijte Google Maps pro navigaci přímo k nám.',
-      text2: '38 km od Banja Luky najdete 10 hektarů krásné přírody, obklopené dvěma malými řekami. Bohatá fauna a flóra zaručuje velmi příjemný pobyt.',
+      text2: '38 km od Banja Luky najdete 10 hektarů krásné přírody, obklopené dvěma malými řekami. Bohatá fauna a flóra zaručuje velmi příjemný pobyt. Ideální pro motorkáře.',
     },
     offers: {
       title: 'Co nabízíme',
@@ -2051,7 +2051,7 @@ export const translations = {
     about: {
       title: 'A kempingről',
       text1: 'A Turjanica Kemping mindössze 2 km-re található az R-476-os főúttól (Banja Luka, Doboj, Szarajevó). A kemping teljesen aszfaltozott bekötőúton könnyen megközelíthető. Használja a Google Maps-et a közvetlen navigációhoz.',
-      text2: 'Banja Lukától 38 km-re 10 hektár gyönyörű természet vár, amelyet két kis folyó ölel körül. A gazdag növény- és állatvilág rendkívül kellemes tartózkodást biztosít.',
+      text2: 'Banja Lukától 38 km-re 10 hektár gyönyörű természet vár, amelyet két kis folyó ölel körül. A gazdag növény- és állatvilág rendkívül kellemes tartózkodást biztosít. Ideális motorosoknak.',
     },
     offers: {
       title: 'Amit kínálunk',

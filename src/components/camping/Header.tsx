@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Menu, X, Tent } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import logoBadge from '@/assets/logo-badge.png';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Button } from '@/components/ui/button';
@@ -38,9 +39,7 @@ export const Header = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <a href="#" className="flex items-center gap-2">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-primary flex items-center justify-center">
-              <Tent className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" />
-            </div>
+            <img src={logoBadge} alt="Camp Turjanica logo" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
             <span className="font-semibold text-foreground text-sm sm:text-base">Camping Turjanica</span>
           </a>
 

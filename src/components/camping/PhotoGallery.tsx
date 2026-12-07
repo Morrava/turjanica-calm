@@ -13,6 +13,9 @@ import campGroundsImg from '@/assets/gallery/camp-grounds.jpg';
 import heartViewImg from '@/assets/gallery/heart-view.jpg';
 import treehouseCellarImg from '@/assets/gallery/treehouse-cellar.jpg';
 import heartDecorationImg from '@/assets/gallery/heart-decoration.jpg';
+import campNightImg from '@/assets/gallery/camp-night-lights.jpg';
+import offroadCampImg from '@/assets/gallery/offroad-camp.jpg';
+import bikersBarImg from '@/assets/gallery/bikers-bar.jpg';
 // New gallery images
 import barTreehouseImg from '@/assets/gallery/bar-treehouse.jpg';
 import outdoorBarImg from '@/assets/gallery/outdoor-bar.jpg';
@@ -23,6 +26,9 @@ import riverWaterfallImg from '@/assets/gallery/river-waterfall.jpg';
 import coveredTerraceImg from '@/assets/gallery/covered-terrace.jpg';
 
 const galleryImages = [
+  bikersBarImg,
+  campNightImg,
+  offroadCampImg,
   barTreehouseImg,
   pondPavilionImg,
   riverWaterfallImg,
