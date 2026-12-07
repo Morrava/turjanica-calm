@@ -18,7 +18,7 @@ import {
   Sparkles,
   ChevronLeft,
   ChevronRight,
-  Check,
+  ChevronDown,
   MapPin,
   MessageCircle,
   Calendar,
@@ -184,6 +184,7 @@ const carouselImages = [
 export const OffersSection = () => {
   const { t } = useLanguage();
   const [currentImage, setCurrentImage] = useState(0);
+  const [openGroup, setOpenGroup] = useState<TabCategory | null>('comfort');
 
   const tabs: { key: TabCategory; label: string }[] = [
     { key: 'comfort', label: t.offersNew?.tabs?.comfort || 'Comfort' },
@@ -236,10 +237,10 @@ export const OffersSection = () => {
         </div>
 
         {/* Main 2-column layout */}
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 mb-12">
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-10 mb-12">
           {/* Left: Image Carousel */}
-          <div className="relative lg:sticky lg:top-24 self-start">
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-muted">
+          <div className="relative lg:col-span-2 lg:sticky lg:top-24 self-start">
+            <div className="relative aspect-[4/3] lg:aspect-[3/4] rounded-2xl overflow-hidden bg-muted">
               {carouselImages.map((img, idx) => (
                 <img
                   key={idx}
@@ -288,54 +289,47 @@ export const OffersSection = () => {
           </div>
 
           {/* Right: camp board, all groups visible */}
-          <div className="flex flex-col justify-center">
-            <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground mb-6">
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-primary" />
-                {t.offersNew?.badges?.included || 'Included'}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="rounded-sm border border-border bg-secondary px-1.5 py-0.5 text-xs font-medium text-foreground">
-                  {t.offersNew?.badges?.request || 'On request'}
-                </span>
-              </span>
-            </p>
-
-            <div className="space-y-8">
-              {tabs.map((tab) => (
-                <div key={tab.key}>
-                  <h3 className="font-display text-xl font-semibold text-foreground pb-2 mb-1 border-b-2 border-primary/30">
-                    {tab.label}
-                  </h3>
-                  <ul className="divide-y divide-border/60">
-                    {amenitiesByCategory[tab.key].map((amenity) => {
-                      const Icon = amenity.icon;
-                      const details = amenity.details.map(getDetail).join(' · ');
-                      return (
-                        <li key={amenity.titleKey} className="flex items-start gap-3 py-3">
-                          <Icon className="w-5 h-5 mt-0.5 text-primary flex-shrink-0" />
-                          <div className="flex-1 min-w-0">
-                            <p className="font-semibold text-foreground leading-snug">
-                              {getTitle(amenity.titleKey)}
-                            </p>
-                            <p className="text-sm text-muted-foreground leading-snug">
-                              {getBenefit(amenity.titleKey)}
-                            </p>
-                            <p className="text-xs text-muted-foreground/80 mt-0.5">{details}</p>
-                          </div>
-                          {amenity.badge === 'request' ? (
-                            <span className="mt-0.5 flex-shrink-0 rounded-sm border border-border bg-secondary px-1.5 py-0.5 text-xs font-medium text-foreground">
-                              {t.offersNew?.badges?.request || 'On request'}
-                            </span>
-                          ) : (
-                            <Check className="w-4 h-4 mt-1 flex-shrink-0 text-primary" aria-label={t.offersNew?.badges?.included || 'Included'} />
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
+          <div className="flex flex-col justify-center lg:col-span-3">
+            <div className="grid md:grid-cols-2 gap-x-8 gap-y-2 md:gap-y-8">
+              {tabs.map((tab) => {
+                const open = openGroup === tab.key;
+                return (
+                  <div key={tab.key} className="border-b border-border md:border-0">
+                    <button
+                      type="button"
+                      onClick={() => setOpenGroup(open ? null : tab.key)}
+                      aria-expanded={open}
+                      className="w-full flex items-center justify-between py-3 md:py-0 md:pb-2 md:cursor-default md:border-b-2 md:border-primary/30 text-left"
+                    >
+                      <h3 className="font-display text-lg md:text-xl font-semibold text-foreground">{tab.label}</h3>
+                      <ChevronDown className={cn("w-5 h-5 text-muted-foreground md:hidden transition-transform", open && "rotate-180")} />
+                    </button>
+                    <ul className={cn("divide-y divide-border/60 pb-3 md:pb-0", open ? "block" : "hidden", "md:block")}>
+                      {amenitiesByCategory[tab.key].map((amenity) => {
+                        const Icon = amenity.icon;
+                        return (
+                          <li key={amenity.titleKey} className="flex items-start gap-3 py-2.5">
+                            <Icon className="w-5 h-5 mt-0.5 text-primary flex-shrink-0" />
+                            <div className="flex-1 min-w-0">
+                              <p className="font-semibold text-foreground leading-snug">
+                                {getTitle(amenity.titleKey)}
+                              </p>
+                              <p className="text-sm text-muted-foreground leading-snug">
+                                {getBenefit(amenity.titleKey)}
+                              </p>
+                            </div>
+                            {amenity.badge === 'request' && (
+                              <span className="mt-0.5 flex-shrink-0 rounded-sm border border-border bg-secondary px-1.5 py-0.5 text-xs font-medium text-foreground">
+                                {t.offersNew?.badges?.request || 'On request'}
+                              </span>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
