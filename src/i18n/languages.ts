@@ -1,8 +1,8 @@
 import type { Language } from './translations';
 
 export const LANGUAGES: { code: Language; flag: string; label: string; fullLabel: string }[] = [
-  { code: 'nl', flag: '🇳🇱', label: 'NL', fullLabel: 'Nederlands' },
   { code: 'en', flag: '🇬🇧', label: 'EN', fullLabel: 'English' },
+  { code: 'nl', flag: '🇳🇱', label: 'NL', fullLabel: 'Nederlands' },
   { code: 'de', flag: '🇩🇪', label: 'DE', fullLabel: 'Deutsch' },
   { code: 'fr', flag: '🇫🇷', label: 'FR', fullLabel: 'Français' },
   { code: 'sr', flag: '🇷🇸', label: 'SR', fullLabel: 'Srpski' },

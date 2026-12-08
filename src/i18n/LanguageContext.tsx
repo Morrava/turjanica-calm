@@ -28,7 +28,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const stored = readStored();
-  const [language, setLanguageState] = useState<Language>(stored ?? detectBrowserLanguage() ?? 'nl');
+  const [language, setLanguageState] = useState<Language>(stored ?? detectBrowserLanguage() ?? 'en');
   const [hasChosen, setHasChosen] = useState<boolean>(stored !== null);
   const [dialogOpen, setDialogOpen] = useState<boolean>(stored === null);
 
