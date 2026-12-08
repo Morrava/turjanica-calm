@@ -1,4 +1,5 @@
 import { LanguageProvider } from '@/i18n/LanguageContext';
+import { LanguageDialog } from '@/components/camping/LanguageDialog';
 import { Header } from '@/components/camping/Header';
 import { Hero } from '@/components/camping/Hero';
 import { QuickFacts } from '@/components/camping/QuickFacts';
@@ -17,6 +18,7 @@ import { Footer } from '@/components/camping/Footer';
 const Index = () => {
   return (
     <LanguageProvider>
+      <LanguageDialog />
       <div className="min-h-screen bg-background">
         <Header />
         <main>

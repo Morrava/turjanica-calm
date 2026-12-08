@@ -1,25 +1,17 @@
 import { useState, useRef, useEffect } from 'react';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { Language } from '@/i18n/translations';
+import { LANGUAGES as languages } from '@/i18n/languages';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { Globe, Check, ChevronDown } from 'lucide-react';
 
-const languages: { code: Language; flag: string; label: string; fullLabel: string }[] = [
-  { code: 'nl', flag: '🇳🇱', label: 'NL', fullLabel: 'Nederlands' },
-  { code: 'en', flag: '🇬🇧', label: 'EN', fullLabel: 'English' },
-  { code: 'de', flag: '🇩🇪', label: 'DE', fullLabel: 'Deutsch' },
-  { code: 'fr', flag: '🇫🇷', label: 'FR', fullLabel: 'Français' },
-  { code: 'sr', flag: '🇷🇸', label: 'SR', fullLabel: 'Srpski' },
-  { code: 'sk', flag: '🇸🇰', label: 'SK', fullLabel: 'Slovenčina' },
-  { code: 'cs', flag: '🇨🇿', label: 'CS', fullLabel: 'Čeština' },
-  { code: 'hu', flag: '🇭🇺', label: 'HU', fullLabel: 'Magyar' },
-];
 
 interface LanguageSwitcherProps {
   variant?: 'navbar' | 'footer' | 'mobile';
 }
 
 export const LanguageSwitcher = ({ variant = 'navbar' }: LanguageSwitcherProps) => {
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, openLanguageDialog } = useLanguage();
+  const isSmallScreen = useIsMobile();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -44,7 +36,7 @@ export const LanguageSwitcher = ({ variant = 'navbar' }: LanguageSwitcherProps) 
     <div className="relative inline-block" ref={dropdownRef}>
       {/* Trigger Button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => (isSmallScreen ? openLanguageDialog() : setIsOpen(!isOpen))}
         className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
           isFooter 
             ? 'bg-background/10 hover:bg-background/20 text-background' 
@@ -56,7 +48,8 @@ export const LanguageSwitcher = ({ variant = 'navbar' }: LanguageSwitcherProps) 
         <Globe className={`w-4 h-4 ${isFooter ? 'text-background/70' : 'text-muted-foreground'}`} />
         <span className="text-base sm:hidden">{currentLang.flag}</span>
         <span className={`font-medium text-sm ${isFooter ? 'text-background' : 'text-foreground'}`}>
-          {currentLang.fullLabel}
+          <span className="sm:hidden">{currentLang.label}</span>
+          <span className="hidden sm:inline">{currentLang.fullLabel}</span>
         </span>
         <ChevronDown 
           className={`w-4 h-4 transition-transform duration-200 ${

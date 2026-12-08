@@ -52,7 +52,7 @@ export const Header = () => {
 
           {/* Right side */}
           <div className="flex items-center gap-4">
-            <div className="hidden md:block">
+            <div>
               <LanguageSwitcher />
             </div>
             <Button variant="cta" size="sm" asChild className="hidden sm:flex">
@@ -79,9 +79,6 @@ export const Header = () => {
                 {t.nav.contact}
               </a>
             </nav>
-            <div className="mt-4 px-4 pb-4">
-              <LanguageSwitcher variant="mobile" />
-            </div>
           </div>}
       </div>
     </header>;
